@@ -4,6 +4,7 @@
 // actions
 
 import { test, expect } from "@playwright/test";
+import {generateUserData} from "../utils/userData.js";
 
 test("go to home page", async ({ page }) => {
   await page.goto("https://parabank.parasoft.com/parabank/index.htm", {
@@ -19,6 +20,7 @@ test("go to home page", async ({ page }) => {
   await expect(page).toHaveURL(/register\.htm/);
 // Verifies that the browser URL now contains register.htm
   await page.screenshot({ path: "screenshots/registration.png", fullPage: true });
+  const userData = await generateUserData();
 
   await page.close();
 });
