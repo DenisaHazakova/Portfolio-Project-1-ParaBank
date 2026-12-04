@@ -4,7 +4,7 @@
 import { test, expect } from "@playwright/test";
 import {generateUserData} from "../utils/userData.js";
 
-test("go to home page", async ({ page }) => {
+test("register new user", async ({ page }) => {
   await page.goto("https://parabank.parasoft.com/parabank/index.htm", {
     // wait for page content to be loaded
     waitUntil: "domcontentloaded",
@@ -58,6 +58,14 @@ await page.locator('[id="customer.lastName"]').fill(userData.lastName);
   // get screenshot
   await page.screenshot({ path: "screenshots/registration.png", fullPage: true });
 
+  // Check welcome message with username is displayed
+  await expect(page.locator('[class="title"]')).toHaveText(`Welcome ${userData.userName}`);
+
+  // Log out by clicking the Log Out link
+  await page.getByRole('link', { name: 'Log Out' }).click();
+
+  // Verify that the user is logged out by checking the URL
+  await expect(page).toHaveURL(/index\.htm/);
   // await page.close();
 });
 
