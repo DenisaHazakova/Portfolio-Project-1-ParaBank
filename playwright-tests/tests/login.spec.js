@@ -3,18 +3,16 @@ import {registerNewUser} from "../utils/auth.js";
 
 test("login created user", async ({ page }) => {
 await page.goto("https://parabank.parasoft.com/parabank/index.htm", {
-    // wait for page content to be loaded
+    // Wait for page content to be loaded
     waitUntil: "domcontentloaded",
   });
-
-
   // Logic behind
   
   // Repeat registration procedure to create a new user - parasoft Bank has time limited 
-  // session for registered users, so we need to create a new user each time we run the test
+  // Session for registered users, so we need to create a new user each time we run the test
 // 1. Registration
 
-//click the button Register to submit the form
+// Click the button Register to submit the form
   await page.getByRole("link", { name: "Register" }).click();
 
   // Verify that the registration page is displayed by checking the URL
