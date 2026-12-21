@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ParaBank Test Report</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #222;
+        max-width: 900px;
+        margin: 40px auto;
+        line-height: 1.5;
+        padding: 0 20px;
+      }
+      h1 {
+        font-size: 26px;
+        border-bottom: 3px solid #2b6cb0;
+        padding-bottom: 8px;
+      }
+      h2 {
+        font-size: 19px;
+        color: #2b6cb0;
+        margin-top: 32px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 4px;
+      }
+      h3 {
+        font-size: 16px;
+        margin-top: 22px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 12px 0;
+        font-size: 14px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 7px 9px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #edf2f7;
+      }
+      .pass {
+        color: #2f855a;
+        font-weight: bold;
+      }
+      .fail {
+        color: #c53030;
+        font-weight: bold;
+      }
+      .warn {
+        color: #b7791f;
+        font-weight: bold;
+      }
+      .kpi {
+        display: flex;
+        gap: 12px;
+        margin: 14px 0;
+      }
+      .kpi div {
+        flex: 1;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 10px;
+        text-align: center;
+      }
+      .kpi strong {
+        display: block;
+        font-size: 22px;
+      }
+      img {
+        max-width: 100%;
+        border: 1px solid #ccc;
+        margin: 8px 0 4px;
+      }
+      figcaption {
+        font-size: 13px;
+        color: #555;
+        margin-bottom: 16px;
+      }
+      .note {
+        font-size: 13px;
+        color: #555;
+      }
+      @media print {
+        body {
+          margin: 0;
+        }
+        h2 {
+          page-break-after: avoid;
+        }
+        table,
+        img {
+          page-break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ParaBank Test Report</h1>
+    <p>
+      <strong>Application under test:</strong> ParaBank demo banking application
+      (https://parabank.parasoft.com)<br />
+      <strong>Test date:</strong> 21 December 2026<br />
+      <strong>Author:</strong> Denisa Hazáková
+    </p>
+
+    <h2>1. Summary</h2>
+    <div class="kpi">
+      <div><strong>29</strong>Test cases written</div>
+      <div><strong class="pass">22</strong>Passed</div>
+      <div><strong class="fail">5</strong>Failed</div>
+      <div><strong class="warn">2</strong>Not executed</div>
+    </div>
+    <p>
+      Of 29 manual test cases, 22 passed, 5 failed and 2 were not executed.
+      Automated Playwright tests pass for registration, login and transfer. API
+      requests in Postman all returned 200 OK. Load testing with JMeter shows
+      that ParaBank returns HTTP 429 (Too Many Requests) when many requests
+      arrive in a short burst, which limits login and account overview under
+      load.
+    </p>
+
+    <h2>2. Test Case Results</h2>
+    <table>
+      <tr>
+        <th>Result</th>
+        <th>Count</th>
+        <th>Share of 29</th>
+      </tr>
+      <tr>
+        <td class="pass">Pass</td>
+        <td>22</td>
+        <td>76%</td>
+      </tr>
+      <tr>
+        <td class="fail">Fail</td>
+        <td>5</td>
+        <td>17%</td>
+      </tr>
+      <tr>
+        <td class="warn">Not executed / Blocked</td>
+        <td>2</td>
+        <td>7%</td>
+      </tr>
+    </table>
+
+    <h2>3. Bugs Found</h2>
+    <p>
+      10 entries are logged in <code>Bugs.csv</code>: 7 open, 1 cannot
+      reproduce, 2 rejected as not defects.
+    </p>
+
+    <h3>Severity breakdown (open bugs)</h3>
+    <table>
+      <tr>
+        <th>Severity</th>
+        <th>Count</th>
+        <th>Bugs</th>
+      </tr>
+      <tr>
+        <td>Critical</td>
+        <td>3</td>
+        <td>BUG_002, BUG_006, BUG_007</td>
+      </tr>
+      <tr>
+        <td>Medium</td>
+        <td>2</td>
+        <td>BUG_003a, BUG_003b</td>
+      </tr>
+      <tr>
+        <td>Low</td>
+        <td>2</td>
+        <td>BUG_001, BUG_008</td>
+      </tr>
+    </table>
+
+    <h3>Bug list</h3>
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Scenario</th>
+        <th>Related TS / TC</th>
+        <th>Type</th>
+        <th>Severity</th>
+        <th>Status</th>
+        <th>Notes</th>
+      </tr>
+      <tr>
+        <td>BUG_001</td>
+        <td>User can access account pages after logout</td>
+        <td>TS_033 / TC_007</td>
+        <td>Security</td>
+        <td>Low</td>
+        <td>New</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>BUG_002</td>
+        <td>
+          New account can be created when balance on existing account is below
+          $100
+        </td>
+        <td>TS_038 / TC_009</td>
+        <td>Functional</td>
+        <td>Critical</td>
+        <td>New</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>BUG_003a</td>
+        <td>Transfer of $0 is possible</td>
+        <td>TS_064 / -</td>
+        <td>Functional (input validation)</td>
+        <td>Medium</td>
+        <td>New</td>
+        <td>Found during exploration</td>
+      </tr>
+      <tr>
+        <td>BUG_003b</td>
+        <td>Transfer of negative amount is possible</td>
+        <td>TS_068 / -</td>
+        <td>Functional (input validation)</td>
+        <td>Medium</td>
+        <td>New</td>
+        <td>Found during exploration</td>
+      </tr>
+      <tr>
+        <td>BUG_004</td>
+        <td>Balance not correctly displayed on Account Details page</td>
+        <td>TS_051 / TC_013</td>
+        <td>-</td>
+        <td>-</td>
+        <td>Rejected</td>
+        <td>Not a defect</td>
+      </tr>
+      <tr>
+        <td>BUG_005</td>
+        <td>Login with valid credentials fails</td>
+        <td>TS_022 / -</td>
+        <td>-</td>
+        <td>-</td>
+        <td>Rejected</td>
+        <td>Credentials stopped working after demo site database reset</td>
+      </tr>
+      <tr>
+        <td>BUG_006</td>
+        <td>Transfer above balance is not blocked</td>
+        <td>TS_065 / TC_015</td>
+        <td>Functional (business rule)</td>
+        <td>Critical</td>
+        <td>New</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>BUG_007</td>
+        <td>Bill Pay amount above balance is accepted</td>
+        <td>TS_093 / TC_019</td>
+        <td>Functional (business rule)</td>
+        <td>Critical</td>
+        <td>New</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>BUG_008</td>
+        <td>Incorrect confirmation message after Update Profile</td>
+        <td>TS_122 / TC_025</td>
+        <td>Content / UI text</td>
+        <td>Low</td>
+        <td>New</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>BUG_009</td>
+        <td>Loan request does not redirect to loan details</td>
+        <td>TS_126, TS_129 / TC_027</td>
+        <td>Functional</td>
+        <td>-</td>
+        <td>Cannot Reproduce</td>
+        <td></td>
+      </tr>
+    </table>
+
+    <h2>4. API Test Results (Postman)</h2>
+    <p>
+      The Postman collection <em>ParaBank API Tests</em> contains 5 requests.
+      All 5 returned HTTP 200 OK.
+    </p>
+    <table>
+      <tr>
+        <th>Request</th>
+        <th>Method</th>
+        <th>Endpoint</th>
+        <th>Result</th>
+      </tr>
+      <tr>
+        <td>Create Account</td>
+        <td>POST</td>
+        <td>/createAccount</td>
+        <td class="pass">200 OK</td>
+      </tr>
+      <tr>
+        <td>Get Created Account</td>
+        <td>GET</td>
+        <td>/accounts/{id}</td>
+        <td class="pass">200 OK</td>
+      </tr>
+      <tr>
+        <td>Get Customer</td>
+        <td>GET</td>
+        <td>/customers/{id}/accounts</td>
+        <td class="pass">200 OK</td>
+      </tr>
+      <tr>
+        <td>Account overview</td>
+        <td>GET</td>
+        <td>/accounts/{id}</td>
+        <td class="pass">200 OK</td>
+      </tr>
+      <tr>
+        <td>Bank Transfer Created</td>
+        <td>POST</td>
+        <td>/transfer</td>
+        <td class="pass">200 OK</td>
+      </tr>
+    </table>
+    <p class="note">Summary: 5 requests executed, all returned 200 OK.</p>
+
+    <h2>5. Performance Test Results (JMeter)</h2>
+    <p>
+      The test plan runs in three stages: registration of 50 users written to a
+      CSV file, login for those 50 users, and account overview requests. Thread
+      groups run one after another.
+    </p>
+
+    <h3>Results per stage (latest run)</h3>
+    <table>
+      <tr>
+        <th>Stage</th>
+        <th>Label</th>
+        <th>Samples</th>
+        <th>Avg (ms)</th>
+        <th>Min / Max (ms)</th>
+        <th>Error %</th>
+        <th>Throughput</th>
+      </tr>
+      <tr>
+        <td>Registration</td>
+        <td>Open Register Page</td>
+        <td>50</td>
+        <td>265</td>
+        <td>183 / 1693</td>
+        <td class="pass">0%</td>
+        <td>9.4/min</td>
+      </tr>
+      <tr>
+        <td>Registration</td>
+        <td>Register</td>
+        <td>50</td>
+        <td>234</td>
+        <td>186 / 683</td>
+        <td class="pass">0%</td>
+        <td>9.4/min</td>
+      </tr>
+      <tr>
+        <td>Login</td>
+        <td>Login Sampler</td>
+        <td>50</td>
+        <td>196</td>
+        <td>35 / 832</td>
+        <td class="fail">68%</td>
+        <td>1.7/sec</td>
+      </tr>
+      <tr>
+        <td>Accounts Overview</td>
+        <td>Login Sampler</td>
+        <td>50</td>
+        <td>51</td>
+        <td>34 / 77</td>
+        <td class="fail">100%</td>
+        <td>3.4/sec</td>
+      </tr>
+      <tr>
+        <td>Accounts Overview</td>
+        <td>HTTP Request</td>
+        <td>50</td>
+        <td>20</td>
+        <td>8 / 51</td>
+        <td class="fail">100%</td>
+        <td>3.4/sec</td>
+      </tr>
+    </table>
+
+    <h3>Key findings</h3>
+    <ul>
+      <li>
+        <strong>Registration:</strong> all 50 users were created with no errors.
+      </li>
+      <li>
+        <strong>Login:</strong> 34 of 50 logins failed with HTTP 429 (Too Many
+        Requests), so about 16 succeeded.
+      </li>
+      <li>
+        <strong>Account overview:</strong> all requests failed with HTTP 429
+        under the 1-second ramp-up.
+      </li>
+      <li>
+        <strong>Rate limit:</strong> ParaBank starts returning 429 after roughly
+        18 rapid requests from a single IP. The limit, not the test logic, is
+        the bottleneck under burst load.
+      </li>
+      <li>
+        <strong>Test data note:</strong> the thread group for Accounts Overview
+        ran 100 threads, but the CSV contained 50 rows, so 50 threads stopped at
+        end of file without sending requests.
+      </li>
+    </ul>
+
+    <h2>6. Screenshots of Key Findings</h2>
+
+    <figure>
+      <img
+        src="screenshots/jmeter-registration-summary.png"
+        alt="JMeter Summary Report, registration stage"
+      />
+      <figcaption>
+        Figure 1. JMeter Summary Report: registration stage, 0% errors for 50
+        users.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="screenshots/jmeter-login-summary.png"
+        alt="JMeter Summary Report, login stage"
+      />
+      <figcaption>
+        Figure 2. JMeter Summary Report: login stage, 68% errors (HTTP 429).
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="screenshots/jmeter-overview-summary.png"
+        alt="JMeter Summary Report, accounts overview stage"
+      />
+      <figcaption>
+        Figure 3. JMeter Summary Report: accounts overview stage, 100% errors
+        under burst load.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="screenshots/playwright-report.png"
+        alt="Playwright HTML report"
+      />
+      <figcaption>
+        Figure 4. Playwright HTML report with automated registration, login and
+        transfer tests passing.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="screenshots/jmeter-429-response.png"
+        alt="JMeter View Results Tree showing 429 response"
+      />
+      <figcaption>
+        Figure 5. JMeter View Results Tree: HTTP 429 Too Many Requests response.
+      </figcaption>
+    </figure>
+
+    <h2>7. Conclusion</h2>
+    <p>
+      Functional testing found 5 failed test cases and 7 open bugs, including 3
+      critical issues around transfers, Bill Pay and new account creation, which
+      accept or allow actions that the business rules should block. Automated
+      tests confirm that registration, login and transfer work for a fresh user
+      on each run. All Postman API requests returned 200 OK. Performance testing
+      shows that ParaBank's rate limiting is the main constraint for concurrent
+      users, so the next step would be to test with slower ramp-up and to add a
+      Playwright test for account overview.
+    </p>
+  </body>
+</html>
