@@ -26,6 +26,7 @@ export default defineConfig({
   reporter: [["html", { open: "on-failure" }]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
+
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
@@ -35,7 +36,6 @@ export default defineConfig({
     /* Take a screenshot only when a test fails */
     screenshot: "on",
   },
-
   /* Configure projects for major browsers */
   projects: [
     {
@@ -63,7 +63,6 @@ export default defineConfig({
     //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     // },
   ],
-
   /* Run your local dev server before starting the tests */
   // webServer: {
   //   command: 'npm run start',
